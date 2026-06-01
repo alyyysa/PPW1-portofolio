@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawCare — Klinik Hewan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#2D6A4F;--gl:#52B788;--gp:#D8F3DC;--cr:#FAF7F2;--mu:#6B7280}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:#1a1a1a}
+a{text-decoration:none}
+
+nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--g)}.logo span{color:var(--gl)}
+nav ul{list-style:none;display:flex;gap:1.5rem}
+nav a{color:var(--mu);font-size:.9rem;font-weight:500;transition:color.2s}
+nav a:hover{color:var(--g)}
+.nb{background:var(--g);color:#fff!important;padding:.45rem 1.1rem;border-radius:999px}
+.nb:hover{background:var(--gl)!important}
+
+.hero{display:flex;align-items:center;gap:3rem;padding:5rem 3rem;max-width:1080px;margin:0 auto}
+.ht{flex:1}.hi{flex:1;position:relative}
+.badge{display:inline-block;background:var(--gp);color:var(--g);font-size:.78rem;font-weight:500;padding:.3rem .9rem;border-radius:999px;margin-bottom:1rem}
+h1{font-family:'Playfair Display',serif;font-size:3rem;line-height:1.2;margin-bottom:1rem}
+h1 em{color:var(--g);font-style:normal}
+.ht p{color:var(--mu);line-height:1.7;margin-bottom:1.75rem;max-width:400px}
+.btn{background:var(--g);color:#fff;padding:.75rem 1.75rem;border-radius:999px;font-weight:500;font-size:.9rem;display:inline-block;transition:all.2s;margin-right:.75rem}
+.btn:hover{background:var(--gl);transform:translateY(-2px)}
+.btn2{border:2px solid var(--g);color:var(--g);padding:.75rem 1.75rem;border-radius:999px;font-weight:500;font-size:.9rem;display:inline-block;transition:all.2s}
+.btn2:hover{background:var(--g);color:#fff}
+.hi img{width:100%;max-width:400px;border-radius:2rem;object-fit:cover;height:480px;display:block}
+.ob{position:absolute;bottom:1.5rem;left:-1rem;background:#fff;border-radius:1rem;padding:.65rem 1.1rem;display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 16px rgba(0,0,0,.1);font-size:.82rem;font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pl 1.5s infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.4}}
+
+.sec{padding:4rem 3rem;max-width:1080px;margin:0 auto}
+.sl{font-size:.75rem;font-weight:500;letter-spacing:.1em;color:var(--gl);text-transform:uppercase;margin-bottom:.5rem}
+h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.4rem}
+.sub{color:var(--mu);font-size:.95rem;margin-bottom:2.5rem}
+.cards{display:flex;flex-wrap:wrap;gap:1.25rem}
+.card{flex:1;min-width:220px;background:#fff;border-radius:1.25rem;padding:1.75rem;border:1px solid #e5e7eb;transition:all.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(45,106,79,.1)}
+.ci{width:44px;height:44px;border-radius:10px;background:var(--gp);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.card h3{font-size:1rem;font-weight:500;margin-bottom:.4rem}
+.card p{font-size:.88rem;color:var(--mu);line-height:1.6}
+
+.ds{background:#fff;padding:4rem 3rem}
+.di{max-width:1080px;margin:0 auto}
+.df{display:flex;gap:3rem;align-items:center;margin-top:2.5rem}
+.df img{width:320px;border-radius:1.5rem;object-fit:cover;height:400px;flex-shrink:0}
+.dk h3{font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:.25rem}
+.role{color:var(--gl);font-size:.9rem;font-weight:500;margin-bottom:.9rem}
+.dk p{color:var(--mu);line-height:1.7;margin-bottom:1.25rem}
+.stats{display:flex;gap:2rem}
+.stat h4{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--g)}
+.stat p{font-size:.82rem;color:var(--mu)}
+
+.ms{display:flex;gap:3rem;align-items:center;padding:4rem 3rem;max-width:1080px;margin:0 auto}
+.ms img{width:280px;border-radius:1.5rem;flex-shrink:0}
+.mt h2{font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:.9rem}
+.mt p{color:var(--mu);line-height:1.7;margin-bottom:1.25rem}
+
+footer{background:var(--g);color:#fff;padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer .logo{color:#fff}
+footer p{color:rgba(255,255,255,.65);font-size:.88rem}
+footer ul{list-style:none;display:flex;gap:1.25rem}
+footer ul a{color:rgba(255,255,255,.65);font-size:.88rem;transition:color.2s}
+footer ul a:hover{color:#fff}
+
+#btt{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;background:var(--g);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all.2s;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;pointer-events:none}
+#btt:hover{background:var(--gl);transform:translateY(-2px)}
+
+.fi{opacity:0;transform:translateY(18px);animation:fu .7s ease forwards}
+@keyframes fu{to{opacity:1;transform:translateY(0)}}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+
+@media(max-width:768px){
+  nav ul{display:none}
+  .hero,.df,.ms{flex-direction:column;padding:3rem 1.5rem}
+  h1{font-size:2.1rem}
+  .hi img,.df img,.ms img{max-width:100%;width:100%}
+  .sec{padding:3rem 1.5rem}
+  .ds{padding:3rem 1.5rem}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Paw<span>Care</span></div>
+  <ul>
+    <li><a href="#">Beranda</a></li>
+    <li><a href="#">Layanan</a></li>
+    <li><a href="#">Dokter</a></li>
+    <li><a href="#">Kontak</a></li>
+    <li><a href="#" class="nb">Buat Janji</a></li>
+  </ul>
+</nav>
+
+<section>
+  <div class="hero">
+    <div class="ht">
+      <span class="badge fi">🐾 Klinik Hewan Terpercaya</span>
+      <h1 class="fi d1">Sayangi Hewan <em>Peliharaanmu</em> Bersama Kami</h1>
+      <p class="fi d2">Perawatan profesional dan penuh kasih untuk semua sahabat berbulu kesayanganmu.</p>
+      <div class="fi d3">
+        <a href="#" class="btn">Buat Janji</a>
+        <a href="#" class="btn2">Lihat Layanan</a>
+      </div>
+    </div>
+    <div class="hi fi d2">
+      <img src="dokter 2.jpg" alt="Dokter Hewan">
+      <div class="ob"><div class="dot"></div><span>Dokter Online &amp; Siap Konsultasi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec fi">
+  <div class="sl">Layanan Kami</div>
+  <h2>Apa yang Kami Tawarkan</h2>
+  <p class="sub">Semua kebutuhan kesehatan hewan peliharaanmu tersedia di sini.</p>
+  <div class="cards">
+    <div class="card"><div class="ci"></div><h3>Konsultasi &amp; Pemeriksaan</h3><p>Pemeriksaan rutin dengan dokter hewan berpengalaman.</p></div>
+    <div class="card"><div class="ci"></div><h3>Vaksinasi</h3><p>Program vaksinasi lengkap agar hewan peliharaanmu terlindungi.</p></div>
+    <div class="card"><div class="ci"></div><h3>Laboratorium</h3><p>Fasilitas modern untuk diagnosa yang cepat dan akurat.</p></div>
+    <div class="card"><div class="ci"></div><h3>Rawat Inap</h3><p>Perawatan intensif dengan pemantauan 24 jam penuh.</p></div>
+  </div>
+</section>
+
+<div class="ds">
+  <div class="di">
+    <div class="sl">Tim Dokter</div>
+    <h2>Dokter Kami yang Berpengalaman</h2>
+    <div class="df">
+      <img src="dokter 2.jpg" alt="drh. Alyssa Intan">
+      <div class="dk">
+        <h3>drh. Alyssa Intan, M.Vet</h3>
+        <div class="role">Dokter Hewan Spesialis</div>
+        <p>Dengan pengalaman 8 tahun, drh. Alyssa berkomitmen memberikan perawatan terbaik untuk setiap hewan peliharaan. Spesialisasi dalam hewan kecil dan exotic animals.</p>
+        <div class="stats">
+          <div class="stat"><h4>800+</h4><p>Pasien ditangani</p></div>
+          <div class="stat"><h4>8 Thn</h4><p>Pengalaman</p></div>
+          <div class="stat"><h4>4.9★</h4><p>Rating pasien</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ms fi">
+  <img src="ucink.jpg" alt="Ucink Maskot">
+  <div class="mt">
+    <span class="badge">Maskot Kami</span>
+    <h2>Kenalkan Ucink, Maskot PawCare!</h2>
+    <p>Ucink adalah kucing paling serius di klinik — lengkap dengan jas dokter, stetoskop, dan suntikan besar. Jangan khawatir, dia lebih lucu dari yang terlihat!</p>
+    <a href="#" class="btn">Kunjungi Kami</a>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">Paw<span>Care</span><p style="margin-top:.4rem">Klinik Hewan Terpercaya sejak 2018</p></div>
+  <ul><li><a href="#">Beranda</a></li><li><a href="#">Layanan</a></li><li><a href="#">Kontak</a></li></ul>
+  <p>© 2026 PawCare</p>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+const b=document.getElementById('btt');
+window.addEventListener('scroll',()=>{b.style.opacity=scrollY>300?'1':'0';b.style.pointerEvents=scrollY>300?'auto':'none'});
+</script>
+</body>
+</html>
