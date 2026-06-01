@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Shine - Crafting Moments of Joy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Lato", Helvetica, sans-serif;
+      background: #f5f0e8;
+      color: #4a2c2a;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #ffffffee;
+      border-bottom: 1px solid #e8ddd0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+    }
+
+    .logo {
+      font-family: "Great Vibes", cursive;
+      font-size: 32px;
+      line-height: 1;
+      text-decoration: none;
+      color: #4a2c2a;
+    }
+
+    .logo span { color: #c8956c; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #4a2c2a;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: #d4a3731a;
+      color: #c8956c;
+    }
+
+    .btn-order {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #fff;
+      background: #4a2c2a;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-order:hover { background: #6b3f3c; transform: translateY(-1px); }
+
+    .hero {
+      background-color: #f5f0e8;
+      padding: 80px 0 100px;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-text { display: flex; flex-direction: column; gap: 20px; }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #c8956c;
+      background: #c8956c1a;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 56px;
+      line-height: 1.05;
+      color: #4a2c2a;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #4a2c2a;
+      opacity: 0.75;
+      max-width: 340px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      background: #4a2c2a;
+      padding: 14px 28px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: #6b3f3c; transform: translateY(-2px); }
+
+    .btn-outline {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #4a2c2a;
+      background: transparent;
+      padding: 14px 28px;
+      border-radius: 7px;
+      border: 2px solid #4a2c2a;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-outline:hover { background: #4a2c2a12; transform: translateY(-2px); }
+
+    .hero-img-wrap {
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 20px 50px -10px rgba(0,0,0,0.25);
+    }
+
+    .hero-badge-card {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .hero-badge-card .num {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: #4a2c2a;
+      line-height: 1;
+    }
+
+    .hero-badge-card .label {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #4a2c2a;
+      opacity: 0.55;
+      margin-top: 3px;
+    }
+
+    .about {
+      background: #fff;
+      padding: 88px 24px;
+    }
+
+    .about-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 34px;
+      color: #4a2c2a;
+      margin-bottom: 20px;
+    }
+
+    .about-quote {
+      font-family: "Lato", sans-serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #4a2c2a;
+      opacity: 0.75;
+      margin-bottom: 52px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #f5f0e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .pillar-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #4a2c2a;
+      text-align: center;
+    }
+
+    .pillar-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #4a2c2a;
+      opacity: 0.65;
+      text-align: center;
+    }
+
+
+    .featured {
+      background: #f5f0e8;
+      padding: 88px 24px;
+    }
+
+    .featured-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .featured-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .featured-header-left { display: flex; flex-direction: column; gap: 4px; }
+
+    .featured-label {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #c8956c;
+    }
+
+    .featured-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 34px;
+      color: #4a2c2a;
+      line-height: 1.1;
+    }
+
+    .view-all {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #4a2c2a;
+      text-decoration: none;
+      border-bottom: 2px solid #4a2c2a;
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .view-all:hover { color: #c8956c; border-color: #c8956c; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #4a2c2a;
+    }
+
+    .card-price {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #c8956c;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #4a2c2a;
+      opacity: 0.65;
+      flex: 1;
+    }
+
+    .btn-cart {
+      all: unset;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 0;
+      border-radius: 10px;
+      border: 2px solid #4a2c2a;
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #4a2c2a;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-cart:hover { background: #4a2c2a; color: #fff; }
+
+    footer {
+      background-color: #2e1a18;
+      color: #e8ddd0;
+      padding: 64px 24px 0;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+      gap: 48px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid #ffffff18;
+    }
+
+    .footer-brand { display: flex; flex-direction: column; gap: 14px; }
+
+    .footer-logo {
+      font-family: "Great Vibes", cursive;
+      font-size: 34px;
+      color: #e8ddd0;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .footer-logo span { color: #c8956c; }
+
+    .footer-tagline {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e8ddd0;
+      opacity: 0.6;
+      max-width: 220px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #ffffff12;
+      border: 1px solid #ffffff20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 15px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .social-btn:hover { background: #c8956c40; transform: translateY(-2px); }
+
+    .footer-col { display: flex; flex-direction: column; gap: 14px; }
+
+    .footer-col-title {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      color: #c8956c;
+      margin-bottom: 2px;
+    }
+
+    .footer-col a {
+      font-size: 13px;
+      color: #e8ddd0;
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+      line-height: 1;
+    }
+
+    .footer-col a:hover { opacity: 1; color: #c8956c; }
+
+    .footer-newsletter { display: flex; flex-direction: column; gap: 14px; }
+
+    .footer-newsletter p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #e8ddd0;
+      opacity: 0.65;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 7px;
+      border: 1px solid #ffffff25;
+      background: #ffffff10;
+      color: #e8ddd0;
+      font-family: "Lato", sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-form input::placeholder { color: #e8ddd060; }
+    .newsletter-form input:focus { border-color: #c8956c80; }
+
+    .newsletter-form button {
+      width: 100%;
+      padding: 10px 0;
+      border-radius: 7px;
+      border: none;
+      background: #c8956c;
+      color: #fff;
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .newsletter-form button:hover { background: #b07850; transform: translateY(-1px); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: #e8ddd0;
+      opacity: 0.4;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-legal a {
+      font-size: 12px;
+      color: #e8ddd0;
+      text-decoration: none;
+      opacity: 0.4;
+      transition: opacity 0.2s;
+    }
+
+    .footer-legal a:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Sweet <span>Shine</span></a>
+      <ul class="nav-links">
+        <li><a href="#">ABOUT</a></li>
+        <li><a href="#">OUR COOKIES</a></li>
+        <li><a href="#">CONTACT</a></li>
+      </ul>
+      <a href="#" class="btn-order">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-badge">HANDCRAFTED DAILY</span>
+        <h1 class="hero-title">Taste the<br>Sunshine in<br>Every Bite</h1>
+        <p class="hero-sub">Artisanal, small-batch cookies made with premium organic ingredients and a whole lot of love. Delivered fresh to your doorstep.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary">Shop Our Classics</a>
+          <a href="#" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+
+      <div class="hero-img-wrap">
+        <img src="hero.jpg" alt="Assorted artisan cookies" class="hero-img" />
+        <div class="hero-badge-card">
+          <div class="num">100%</div>
+          <div class="label">NATURAL INGREDIENTS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-inner">
+      <h2 class="about-title">Crafting Moments of Joy</h2>
+      <p class="about-quote">
+        "At Sweet Shine, we believe that a cookie is more than just a treat—it's a warm hug for your soul. Born in a small home kitchen, our recipes have been perfected over generations to bring you the perfect balance of crisp edges and gooey centers."
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🧈</div>
+          <div class="pillar-title">Premium Butter</div>
+          <p class="pillar-text">We use exclusively grass-fed, slow-churned butter for that rich, golden flavor.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🍫</div>
+          <div class="pillar-title">Fair Trade Cocoa</div>
+          <p class="pillar-text">Responsibly sourced dark chocolate chunks that melt in your mouth.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌿</div>
+          <div class="pillar-title">Organic Sugars</div>
+          <p class="pillar-text">Sweetened naturally with unrefined sugars for a deeper caramel note.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="featured-inner">
+      <div class="featured-header">
+        <div class="featured-header-left">
+          <span class="featured-label">OUR CURRENT FAVORITES</span>
+          <h2 class="featured-title">Featured Batches</h2>
+        </div>
+        <a href="#" class="view-all">View All Flavors</a>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <img src="lotus.jpg" alt="Lotus Biscoff cookie" class="card-img" />
+          <div class="card-body">
+            <div class="card-row">
+              <span class="card-name">Lotus Biscoff</span>
+              <span class="card-price">Rp 25.000</span>
+            </div>
+            <p class="card-desc">A caramelised Biscoff cookie stuffed with creamy Biscoff spread.</p>
+            <button class="btn-cart">ADD TO CART</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="cookie-monster.jpg" alt="Cookie Monster cookie" class="card-img" />
+          <div class="card-body">
+            <div class="card-row">
+              <span class="card-name">Cookie Monster</span>
+              <span class="card-price">Rp 30.000</span>
+            </div>
+            <p class="card-desc">Blue-tinted dough packed with white chocolate chips and Oreo chunks.</p>
+            <button class="btn-cart">ADD TO CART</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="red-velvet.jpg" alt="Red Velvet cookie" class="card-img" />
+          <div class="card-body">
+            <div class="card-row">
+              <span class="card-name">Red Velvet</span>
+              <span class="card-price">Rp 25.000</span>
+            </div>
+            <p class="card-desc">Classic cocoa-infused red dough with a molten cream cheese center.</p>
+            <button class="btn-cart">ADD TO CART</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">Sweet <span>Shine</span></a>
+          <p class="footer-tagline">Handcrafted with love, baked fresh daily. Bringing a little sunshine to every doorstep since 2019.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+            <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">MENU</span>
+          <a href="#">Home</a>
+          <a href="#">Our Cookies</a>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Order Now</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">OUR COOKIES</span>
+          <a href="#">Lotus Biscoff</a>
+          <a href="#">Cookie Monster</a>
+          <a href="#">Red Velvet</a>
+          <a href="#">Choco Lava</a>
+          <a href="#">View All Flavors</a>
+        </div>
+
+        <div class="footer-newsletter">
+          <span class="footer-col-title">STAY IN THE LOOP</span>
+          <p>Get notified about new flavors, limited batches & exclusive deals.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address" />
+            <button type="button">SUBSCRIBE</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Sweet Shine. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
