@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Soal 2 Bab 10</title>
+</head>
+<body>
+
+  <h2>Soal 2 - Output JavaScript</h2>
+
+  <h3>1. console.log()</h3>
+  <button onclick="tampilConsole()">Tampilkan di Console</button>
+
+  <h3>2. alert()</h3>
+  <button onclick="tampilAlert()">Tampilkan Alert</button>
+
+  <h3>3. document.write()</h3>
+  <button onclick="tampilDocWrite()">Tampilkan document.write</button>
+
+  <h3>4. innerHTML</h3>
+  <button onclick="tampilInnerHTML()">Tampilkan innerHTML</button>
+  <p id="hasil"></p>
+
+  <script>
+    function tampilConsole() {
+      console.log("Halo dari console.log!");
+    }
+
+    function tampilAlert() {
+      alert("Halo dari alert!");
+    }
+
+    function tampilDocWrite() {
+      document.write("Halo dari document.write!");
+    }
+
+    function tampilInnerHTML() {
+      document.getElementById("hasil").innerHTML = "Halo dari innerHTML!";
+    }
+  </script>
+
+</body>
+</html>

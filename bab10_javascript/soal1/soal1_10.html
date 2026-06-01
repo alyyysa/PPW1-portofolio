@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Soal 1 - JavaScript Embed, Inline, Eksternal</title>
+
+  <script>
+    function sapaDariEmbed() {
+      alert("Halo dari JavaScript Embed!");
+    }
+  </script>
+</head>
+<body>
+
+  <h2>Soal 1 - Cara Memanggil JavaScript</h2>
+
+  <h3>1. Embed (script di dalam HTML)</h3>
+  <button onclick="sapaDariEmbed()">Klik - Embed</button>
+
+  <h3>2. Inline (JavaScript langsung di atribut)</h3>
+  <button onclick="alert('Halo dari JavaScript Inline!')">Klik - Inline</button>
+
+  <h3>3. Eksternal (file .js terpisah)</h3>
+  <button onclick="sapaDariEksternal()">Klik - Eksternal</button>
+
+  <script src="script_eksternal.js"></script>
+
+</body>
+</html>
