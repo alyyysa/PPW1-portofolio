@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tugas - Cek Dua Bilangan</title>
+</head>
+<body>
+
+  <h2>Cek Dua Bilangan</h2>
+  <button onclick="cekBilangan()">Mulai</button>
+  <p id="hasil"></p>
+
+  <script>
+    function cekBilangan() {
+      var bil1 = Number(prompt("Masukkan bilangan ke-1:"));
+      var bil2 = Number(prompt("Masukkan bilangan ke-2:"));
+      var hasil = "";
+
+      if (bil1 > bil2) {
+        hasil = "BILANGAN KE-1 LEBIH BESAR DARI BILANGAN KE-2";
+      } else if (bil2 > bil1) {
+        hasil = "BILANGAN KE-2 LEBIH BESAR DARI BILANGAN KE-1";
+      } else {
+        hasil = "BILANGAN KE-1 SAMA DENGAN BILANGAN KE-2";
+      }
+
+      document.getElementById("hasil").innerHTML = hasil;
+    }
+  </script>
+
+</body>
+</html>
