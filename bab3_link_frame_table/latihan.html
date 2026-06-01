@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Data Mahasiswa SV</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        header { background-color: #F0E7D5; padding: 20px; text-align: center; border-bottom: 2px solid #FFFFFF; }
+        nav { background-color: #212842; padding: 10px; text-align: center; }
+        nav a { margin: 0 15px; text-decoration: none; color: #FFFFFF; font-weight: bold; }
+        
+        main { display: flex; min-height: 400px; background-color: #212842; padding: 15px; gap: 15px; }
+        
+        section { background-color: #FFFFFF; flex: 3; padding: 20px; border-radius: 8px; }
+        aside { background-color: #FFFFFF; flex: 1; padding: 20px; border-radius: 8px; }
+        
+        article { background-color: #F0E7D5; padding: 15px; margin-bottom: 20px; border: 1px solid #777; border-radius: 5px; }
+        
+        table { width: 100%; border-collapse: collapse; background-color: white; margin-top: 10px; }
+        table, th, td { border: 1px solid #444; }
+        th, td { padding: 12px; text-align: left; }
+        th { background-color: #eee; }
+        
+        footer { background-color: #F0E7D5; padding: 15px; text-align: center; font-size: 0.9em; border-top: 2px solid #333; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Portal Akademik Mahasiswa</h1>
+        <p>Manajemen Data dan Informasi Perkuliahan</p>
+    </header>
+
+    <nav>
+        <a href="#">Beranda</a> | 
+        <a href="#">Input Data</a> | 
+        <a href="#">Laporan</a> | 
+        <a href="#">Keluar</a>
+    </nav>
+
+    <main>
+        
+        <section>
+            <h2>Daftar Mahasiswa Aktif</h2>
+            
+            <article>
+                <h3>Tabel Data Mahasiswa</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIM</th>
+                            <th>Nama Mahasiswa</th>
+                            <th>Program Studi</th>
+                            <th>IPK</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1234567890</td>
+                            <td>Carlos Sainz</td>
+                            <td>Teknologi Rekayasa Perangkat Lunak</td>
+                            <td>3.85</td>
+                        </tr>
+                        <tr>
+                            <td>1234567891</td>
+                            <td>Charles leclerc</td>
+                            <td>Teknik Elektro</td>
+                            <td>3.92</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <article>
+                <h3>Pengumuman Akademik</h3>
+                <p>Mahasiswa diharapkan segera melakukan validasi kartu hasil studi (KHS) sebelum akhir semester 2026.</p>
+            </article>
+        </section>
+
+        <aside>
+            <h3>Info Cepat</h3>
+            <ul>
+                <li><b>Total Mahasiswa:</b> 1.250</li>
+                <li><b>Dosen Aktif:</b> 45</li>
+                <li><b>Ruang Kelas:</b> 12</li>
+            </ul>
+            <hr>
+            <p><i>Gunakan menu navigasi untuk akses fitur lainnya.</i></p>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Universitas Gadjah Mada - Sistem Informasi Akademik</p>
+    </footer>
+
+</body>
+</html>
